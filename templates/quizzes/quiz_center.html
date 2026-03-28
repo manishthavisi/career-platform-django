@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Quiz Center - Career Path Platform{% endblock %}
+
+{% block content %}
+<div class="quiz-container">
+    <h1>Quiz Center</h1>
+    <p>Take quizzes to assess your skills, interests, and learning style</p>
+    
+    <div class="quiz-progress">
+        <div class="quiz-progress-header">
+            <span>Progress</span>
+            <span>{{ completed_quizzes }}/{{ total_quizzes }} completed</span>
+        </div>
+        <div class="progress-track">
+            <div class="progress-fill" style="width: {{ progress_percent }}%;"></div>
+        </div>
+        <div class="progress-percent">{{ progress_percent }}%</div>
+    </div>
+
+    <div class="quizzes-list">
+        {% for quiz, attempt in quiz_data %}
+            <div class="quiz-card" style="background: linear-gradient(135deg, #2a1a47, #1f1538) !important; color: #e0e0e0 !important; border-color: rgba(240, 147, 251, 0.2) !important;">
+                <h3>{{ quiz.title }}</h3>
+                <p class="quiz-category">{{ quiz.get_category_display }}</p>
+                <p>{{ quiz.description }}</p>
+                <p class="quiz-type">Questions: {{ quiz.total_questions }}</p>
+                
+                {% if attempt and attempt.is_completed %}
+                    <span class="badge badge-success">✓ Completed</span>
+                    <p class="quiz-score">Score: {{ attempt.score }}%</p>
+                    <p class="quiz-score">Correct: {{ attempt.correct_answers }}/{{ attempt.total_questions }}</p>
+                {% else %}
+                    <a href="/quizzes/{{ quiz.id }}/" class="btn btn-primary">Take Quiz</a>
+                {% endif %}
+            </div>
+        {% empty %}
+            <p>No quizzes available yet.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

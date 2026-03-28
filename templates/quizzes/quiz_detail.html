@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}{{ quiz.title }} - Career Path Platform{% endblock %}
+
+{% block content %}
+<div class="quiz-detail-container" style="background: linear-gradient(135deg, #2a1a47, #1f1538) !important; color: #e0e0e0 !important; border-color: rgba(240, 147, 251, 0.2) !important;">
+    <h1>{{ quiz.title }}</h1>
+    <p class="quiz-category">{{ quiz.get_category_display }}</p>
+    <p class="quiz-description">{{ quiz.description }}</p>
+    <p class="quiz-info">Total Questions: {{ questions|length }}</p>
+
+    <form method="post" class="quiz-form">
+        {% csrf_token %}
+        
+        {% for question in questions %}
+        <div class="quiz-question" id="question-{{ question.id }}">
+            <h2>Question {{ forloop.counter }} of {{ questions|length }}</h2>
+            <p class="question-text">{{ question.question_text }}</p>
+
+            {% if question.question_type == 'multiple_choice' %}
+                <div class="quiz-options">
+                    {% with options=question.options|safe %}
+                        {% load static %}
+                        <script>
+                            var options_{{ question.id }} = {{ question.options|safe }};
+                        </script>
+                        {% for option in question.options|make_list %}
+                        {% endfor %}
+                    {% endwith %}
+                    
+                    {% load custom_filters %}
+                    {% for option in question.options|parse_json %}
+                        <label class="option-label">
+                            <input type="radio" name="answer_{{ question.id }}" value="{{ option }}" required>
+                            {{ option }}
+                        </label>
+                    {% endfor %}
+                </div>
+            
+            {% elif question.question_type == 'rating' %}
+                <div class="rating-options">
+                    {% for i in "12345" %}
+                        <label class="rating-label">
+                            <input type="radio" name="answer_{{ question.id }}" value="{{ i }}" required>
+                            <span class="rating-value">{{ i }}</span>
+                        </label>
+                    {% endfor %}
+                </div>
+            
+            {% else %}
+                <div class="form-group">
+                    <textarea name="answer_{{ question.id }}" rows="5" placeholder="Your response..." required></textarea>
+                </div>
+            {% endif %}
+        </div>
+        {% endfor %}
+
+        <div class="quiz-actions">
+            <button type="submit" class="btn btn-primary">Submit Quiz</button>
+            <a href="/quizzes/" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

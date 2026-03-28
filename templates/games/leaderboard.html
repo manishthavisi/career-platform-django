@@ -1,0 +1,179 @@
+{% extends "base.html" %}
+
+{% block title %}Leaderboard - Career Path Platform{% endblock %}
+
+{% block content %}
+<div class="leaderboard-container">
+    <h1>🏆 Global Leaderboard</h1>
+    <p>See where you rank among other learners</p>
+
+    <div class="leaderboard-wrapper" style="background: linear-gradient(135deg, #2a1a47, #1f1538) !important; color: #e0e0e0 !important; border: 1px solid rgba(240, 147, 251, 0.2) !important;">
+        
+        {% if user_stats %}
+        <div class="your-rank" style="background: rgba(240, 147, 251, 0.1) !important; border: 2px solid rgba(240, 147, 251, 0.3) !important;">
+            <h3 style="color: #f093fb !important;">Your Rank: #{{ user_rank }}</h3>
+            <div class="your-stats">
+                <span>Level {{ user_stats.level }}</span>
+                <span>{{ user_stats.total_points }} Points</span>
+                <span>{{ user_stats.accuracy_percentage|floatformat:0 }}% Accuracy</span>
+            </div>
+        </div>
+        {% endif %}
+
+        <table class="leaderboard-table">
+            <thead>
+                <tr style="border-bottom: 2px solid rgba(240, 147, 251, 0.3);">
+                    <th style="color: #f093fb;">Rank</th>
+                    <th style="color: #f093fb;">Player</th>
+                    <th style="color: #f093fb;">Level</th>
+                    <th style="color: #f093fb;">Points</th>
+                    <th style="color: #f093fb;">Games</th>
+                    <th style="color: #f093fb;">Accuracy</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for stat in stats %}
+                    <tr class="leaderboard-row {% if stat.user.username == request.user.username %}current-user{% endif %}">
+                        <td class="rank-badge">
+                            {% if forloop.counter == 1 %}
+                                <span style="color: #FFD700; font-weight: bold;">🥇</span>
+                            {% elif forloop.counter == 2 %}
+                                <span style="color: #C0C0C0; font-weight: bold;">🥈</span>
+                            {% elif forloop.counter == 3 %}
+                                <span style="color: #CD7F32; font-weight: bold;">🥉</span>
+                            {% else %}
+                                <span>{{ forloop.counter }}</span>
+                            {% endif %}
+                        </td>
+                        <td style="color: #e0e0e0;">{{ stat.user.first_name }} {{ stat.user.last_name }}</td>
+                        <td><span class="level-badge">Level {{ stat.level }}</span></td>
+                        <td style="color: #f093fb; font-weight: bold;">{{ stat.total_points }}</td>
+                        <td>{{ stat.total_games_played }}</td>
+                        <td>{{ stat.accuracy_percentage|floatformat:0 }}%</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <a href="{% url 'games_hub' %}" class="btn btn-primary">Back to Games</a>
+</div>
+
+<style>
+.leaderboard-container {
+    padding: 2rem 0;
+}
+
+.leaderboard-container h1 {
+    color: #f093fb;
+    margin-bottom: 1rem;
+}
+
+.leaderboard-container > p {
+    color: #e0e0e0;
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+}
+
+.leaderboard-wrapper {
+    padding: 2rem;
+    border-radius: 12px;
+    margin-bottom: 2rem;
+    animation: slideUp 0.6s ease-out;
+}
+
+.your-rank {
+    padding: 1.5rem;
+    border-radius: 8px;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.your-rank h3 {
+    margin-top: 0;
+    margin-bottom: 1rem;
+}
+
+.your-stats {
+    display: flex;
+    justify-content: space-around;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.your-stats span {
+    padding: 0.5rem 1rem;
+    background: rgba(240, 147, 251, 0.1);
+    border-radius: 20px;
+    font-weight: 500;
+}
+
+.leaderboard-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1.5rem;
+}
+
+.leaderboard-table thead {
+    text-align: left;
+}
+
+.leaderboard-table th {
+    padding: 1rem;
+    text-align: left;
+}
+
+.leaderboard-row {
+    border-bottom: 1px solid rgba(240, 147, 251, 0.2);
+    transition: background-color 0.3s ease;
+}
+
+.leaderboard-row:hover {
+    background-color: rgba(240, 147, 251, 0.08);
+}
+
+.leaderboard-row.current-user {
+    background-color: rgba(240, 147, 251, 0.1) !important;
+    border-left: 3px solid #f093fb;
+    padding-left: 1rem;
+}
+
+.leaderboard-row td {
+    padding: 1rem;
+    color: #e0e0e0;
+}
+
+.rank-badge {
+    font-weight: bold;
+    text-align: center;
+}
+
+.level-badge {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+.leaderboard-container > .btn {
+    margin-top: 2rem;
+}
+
+@media (max-width: 768px) {
+    .leaderboard-table {
+        font-size: 0.9rem;
+    }
+
+    .leaderboard-table th,
+    .leaderboard-table td {
+        padding: 0.5rem;
+    }
+
+    .your-stats {
+        flex-direction: column;
+    }
+}
+</style>
+{% endblock %}

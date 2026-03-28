@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Career Paths - Career Path Platform{% endblock %}
+
+{% block content %}
+<div class="careers-container">
+    <h1>Career Paths</h1>
+    <p>Explore detailed career paths with roadmaps and resources</p>
+
+    <div class="careers-list">
+        {% for career in careers %}
+            {% with progress=user_progress %}
+                <div class="career-card" style="background: #16213e !important; color: #e0e0e0;">
+                    <h3>{{ career.title }}</h3>
+                    <p>{{ career.description }}</p>
+                    
+                    <div class="career-info">
+                        <span class="badge">{{ career.get_job_outlook_display }}</span>
+                        <span class="salary">{{ career.salary_range }}</span>
+                    </div>
+
+                    <p class="education-req">Education: {{ career.education_required }}</p>
+                    <p class="experience-req">Experience: {{ career.experience_required }} years</p>
+
+                    {% if progress %}
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: {{ progress.progress_percentage }}%"></div>
+                        </div>
+                        <p class="progress-text">Progress: {{ progress.progress_percentage }}%</p>
+                    {% endif %}
+
+                    <a href="/careers/{{ career.id }}/" class="btn btn-primary">View Details</a>
+                </div>
+            {% endwith %}
+        {% empty %}
+            <p>No career paths available yet.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

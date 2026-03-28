@@ -1,0 +1,186 @@
+{% extends "base.html" %}
+
+{% block title %}Games Hub - Career Path Platform{% endblock %}
+
+{% block content %}
+<div class="games-container">
+    <h1>🎮 Interactive Learning Games</h1>
+    <p>Sharpen your coding skills with fun, interactive games</p>
+
+    {% if user_stats %}
+    <div class="stats-overview" style="background: linear-gradient(135deg, #2a1a47, #1f1538) !important; color: #e0e0e0 !important; border: 1px solid rgba(240, 147, 251, 0.2) !important;">
+        <div class="stat-item">
+            <label>Level</label>
+            <span style="color: #f093fb; font-size: 2rem;">{{ user_stats.level }}</span>
+        </div>
+        <div class="stat-item">
+            <label>Total Points</label>
+            <span style="color: #f093fb; font-size: 2rem;">{{ user_stats.total_points }}</span>
+        </div>
+        <div class="stat-item">
+            <label>Games Played</label>
+            <span style="color: #f093fb; font-size: 2rem;">{{ user_stats.total_games_played }}</span>
+        </div>
+        <div class="stat-item">
+            <label>Accuracy</label>
+            <span style="color: #f093fb; font-size: 2rem;">{{ user_stats.accuracy_percentage|floatformat:0 }}%</span>
+        </div>
+    </div>
+    {% endif %}
+
+    {% for game_type, games_list in games_by_type.items %}
+    <div class="game-category">
+        <h2>{{ game_type }}</h2>
+        <div class="games-grid">
+            {% for game in games_list %}
+                {% with progress=user_progress|dictsort:"game_id" %}
+                    <div class="game-card" style="background: linear-gradient(135deg, #2a1a47, #1f1538) !important; color: #e0e0e0 !important; border: 1px solid rgba(240, 147, 251, 0.2) !important;">
+                        <div class="game-header">
+                            <h3 style="color: #f093fb !important;">{{ game.title }}</h3>
+                            <span class="difficulty-badge" style="background: {% if game.difficulty == 'beginner' %}#4CAF50{% elif game.difficulty == 'intermediate' %}#FF9800{% else %}#f44336{% endif %};">
+                                {{ game.get_difficulty_display }}
+                            </span>
+                        </div>
+                        
+                        <p>{{ game.description }}</p>
+                        
+                        <div class="game-meta">
+                            <span>⏱️ {{ game.time_limit }}s</span>
+                            <span>⭐ {{ game.points_reward }} pts</span>
+                        </div>
+
+                        {% if progress %}
+                            <div class="game-status" style="color: #4CAF50;">✓ Completed</div>
+                        {% endif %}
+
+                        <a href="{% url 'play_game' game.id %}" class="btn btn-primary">Play Game</a>
+                    </div>
+                {% endwith %}
+            {% endfor %}
+        </div>
+    </div>
+    {% endfor %}
+
+    <div class="leaderboard-section" style="background: linear-gradient(135deg, #2a1a47, #1f1538) !important; color: #e0e0e0 !important; border: 1px solid rgba(240, 147, 251, 0.2) !important;">
+        <h2 style="color: #f093fb !important;">🏆 Leaderboard</h2>
+        <a href="{% url 'leaderboard' %}" class="btn btn-primary">View Full Leaderboard</a>
+    </div>
+</div>
+
+<style>
+.games-container {
+    padding: 2rem 0;
+}
+
+.games-container h1 {
+    color: #f093fb;
+    margin-bottom: 1rem;
+}
+
+.games-container > p {
+    color: #e0e0e0;
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+}
+
+.stats-overview {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 2rem;
+    padding: 2rem;
+    border-radius: 12px;
+    margin-bottom: 3rem;
+    animation: slideUp 0.6s ease-out;
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-item label {
+    display: block;
+    font-size: 0.9rem;
+    opacity: 0.8;
+    margin-bottom: 0.5rem;
+}
+
+.game-category {
+    margin-bottom: 3rem;
+}
+
+.game-category h2 {
+    color: #f093fb;
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+}
+
+.games-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.game-card {
+    padding: 1.5rem;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    animation: slideUp 0.6s ease-out both;
+    position: relative;
+}
+
+.game-card:nth-child(1) { animation-delay: 0.1s; }
+.game-card:nth-child(2) { animation-delay: 0.2s; }
+.game-card:nth-child(3) { animation-delay: 0.3s; }
+.game-card:nth-child(4) { animation-delay: 0.4s; }
+
+.game-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 40px rgba(240, 147, 251, 0.25) !important;
+}
+
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+}
+
+.game-header h3 {
+    margin: 0;
+}
+
+.difficulty-badge {
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    color: white;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.game-meta {
+    display: flex;
+    gap: 1rem;
+    margin: 1rem 0;
+    font-size: 0.9rem;
+    color: #e0e0e0;
+    opacity: 0.8;
+}
+
+.game-status {
+    font-weight: bold;
+    margin-bottom: 1rem;
+}
+
+.leaderboard-section {
+    padding: 2rem;
+    border-radius: 12px;
+    text-align: center;
+    margin-top: 3rem;
+    animation: slideUp 0.6s ease-out;
+}
+
+.leaderboard-section h2 {
+    margin-bottom: 1rem;
+}
+</style>
+{% endblock %}

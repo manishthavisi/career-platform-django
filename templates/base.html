@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Career Path Platform{% endblock %}</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="/" class="nav-logo-link">
+                    <img src="/static/img/careerpath-logo.png" alt="CareerPath" class="nav-logo-img">
+                    <span class="nav-logo-text">CareerPath</span>
+                </a>
+            </div>
+            <ul class="nav-menu">
+                {% if user.is_authenticated %}
+                    <li><a href="/dashboard/">Dashboard</a></li>
+                    <li><a href="/quizzes/">Quizzes</a></li>
+                    <li><a href="/careers/">Career Paths</a></li>
+                    <li><a href="/recommendations/">Recommendations</a></li>
+                    <li><a href="/auth/profile/">Profile</a></li>
+                    <li><a href="/auth/logout/">Logout ({{ user.username }})</a></li>
+                {% else %}
+                    <li><a href="/auth/login/">Login</a></li>
+                    <li><a href="/auth/register/">Register</a></li>
+                {% endif %}
+            </ul>
+        </div>
+    </nav>
+
+    <main class="content">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 Career Path Platform. All rights reserved.</p>
+    </footer>
+
+    <script src="/static/js/script.js"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

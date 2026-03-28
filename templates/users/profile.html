@@ -1,0 +1,276 @@
+{% extends "base.html" %}
+
+{% block title %}Profile - Career Path Platform{% endblock %}
+
+{% block content %}
+<div class="profile-container">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <h1>My Profile</h1>
+        <a href="/export-resume/" class="resume-export-btn" style="padding: 12px 24px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; text-decoration: none; border-radius: 8px; font-weight: 600; box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3); transition: transform 0.2s ease;">
+            📄 Export as PDF Resume
+        </a>
+    </div>
+    
+    {% if message %}
+        <div class="success-message">{{ message }}</div>
+    {% endif %}
+
+    <!-- Progress Statistics Section -->
+    <div class="progress-stats" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+        <div class="stat-card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 1.5rem; border-radius: 12px; color: white;">
+            <h3 style="margin: 0 0 0.5rem 0; font-size: 1rem; opacity: 0.9;">Quizzes Completed</h3>
+            <p style="margin: 0; font-size: 2rem; font-weight: bold;">{{ completed_quizzes }} / {{ total_quizzes }}</p>
+            <div style="margin-top: 0.5rem; background: rgba(255,255,255,0.3); height: 8px; border-radius: 4px;">
+                <div style="background: white; height: 100%; border-radius: 4px; width: {% if total_quizzes > 0 %}{% widthratio completed_quizzes total_quizzes 100 %}{% else %}0{% endif %}%;"></div>
+            </div>
+        </div>
+        
+        <div class="stat-card" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); padding: 1.5rem; border-radius: 12px; color: white;">
+            <h3 style="margin: 0 0 0.5rem 0; font-size: 1rem; opacity: 0.9;">Games Completed</h3>
+            <p style="margin: 0; font-size: 2rem; font-weight: bold;">{{ completed_games }} / {{ total_games }}</p>
+            <div style="margin-top: 0.5rem; background: rgba(255,255,255,0.3); height: 8px; border-radius: 4px;">
+                <div style="background: white; height: 100%; border-radius: 4px; width: {% if total_games > 0 %}{% widthratio completed_games total_games 100 %}{% else %}0{% endif %}%;"></div>
+            </div>
+        </div>
+        
+        <div class="stat-card" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); padding: 1.5rem; border-radius: 12px; color: white;">
+            <h3 style="margin: 0 0 0.5rem 0; font-size: 1rem; opacity: 0.9;">Career Paths Started</h3>
+            <p style="margin: 0; font-size: 2rem; font-weight: bold;">{{ career_progresses.count }}</p>
+            {% if career_progresses %}
+                <div style="margin-top: 0.5rem; font-size: 0.85rem;">
+                    {% for progress in career_progresses %}
+                        <div>{{ progress.career_path.title }}: {{ progress.progress_percentage|floatformat:0 }}%</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <form method="post" enctype="multipart/form-data" class="profile-form" style="background: #16213e !important; color: #e0e0e0 !important; border: 1px solid rgba(102, 126, 234, 0.2) !important;">
+        {% csrf_token %}
+        
+        <div class="form-section" style="border-bottom: 1px solid rgba(102, 126, 234, 0.3) !important;">
+            <h2 style="color: #f093fb !important;">Personal Information</h2>
+            
+            <div class="form-group">
+                <label for="first_name">First Name:</label>
+                <input type="text" id="first_name" name="first_name" value="{{ user.first_name }}">
+            </div>
+
+            <div class="form-group">
+                <label for="last_name">Last Name:</label>
+                <input type="text" id="last_name" name="last_name" value="{{ user.last_name }}">
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" value="{{ user.email }}" readonly>
+            </div>
+
+            <div class="form-group">
+                <label for="bio">Bio:</label>
+                <textarea id="bio" name="bio" rows="4">{{ user.bio }}</textarea>
+            </div>
+        </div>
+
+        <div class="form-section" style="border-bottom: 1px solid rgba(102, 126, 234, 0.3) !important;">
+            <h2 style="color: #f093fb !important;">Career Information</h2>
+            
+            <div class="form-group">
+                <label for="experience_years">Years of Experience:</label>
+                <input type="number" id="experience_years" name="experience_years" value="{{ user.experience_years }}" min="0" max="100">
+            </div>
+
+            <div class="form-group">
+                <label>Select Your Skills:</label>
+                <div class="skills-selector" style="max-width: 400px; border: 2px solid rgba(102, 126, 234, 0.3); border-radius: 8px; background: rgba(102, 126, 234, 0.05); padding: 0.5rem; max-height: 250px; overflow-y: auto;">
+                    <p style="font-size: 0.85rem; opacity: 0.8; margin: 0 0 0.5rem 0;">Click to select multiple skills</p>
+                    <div class="skill-checkbox-grid" style="display: flex; flex-direction: column; gap: 0.3rem;">
+                        <label class="skill-checkbox-label" style="padding: 0.4rem 0.6rem; margin: 0; background: transparent; border: 1px solid rgba(102, 126, 234, 0.15); border-radius: 4px; font-size: 0.9rem;">
+                            <input type="checkbox" name="skill" value="Python" {% if 'Python' in skills %}checked{% endif %}>
+                            <span>Python</span>
+                        </label>
+                        <label class="skill-checkbox-label" style="padding: 0.4rem 0.6rem; margin: 0; background: transparent; border: 1px solid rgba(102, 126, 234, 0.15); border-radius: 4px; font-size: 0.9rem;">
+                            <input type="checkbox" name="skill" value="JavaScript" {% if 'JavaScript' in skills %}checked{% endif %}>
+                            <span>JavaScript</span>
+                        </label>
+                        <label class="skill-checkbox-label" style="padding: 0.4rem 0.6rem; margin: 0; background: transparent; border: 1px solid rgba(102, 126, 234, 0.15); border-radius: 4px; font-size: 0.9rem;">
+                            <input type="checkbox" name="skill" value="Java" {% if 'Java' in skills %}checked{% endif %}>
+                            <span>Java</span>
+                        </label>
+                        <label class="skill-checkbox-label" style="padding: 0.4rem 0.6rem; margin: 0; background: transparent; border: 1px solid rgba(102, 126, 234, 0.15); border-radius: 4px; font-size: 0.9rem;">
+                            <input type="checkbox" name="skill" value="C++" {% if 'C++' in skills %}checked{% endif %}>
+                            <span>C++</span>
+                        </label>
+                        <label class="skill-checkbox-label" style="padding: 0.4rem 0.6rem; margin: 0; background: transparent; border: 1px solid rgba(102, 126, 234, 0.15); border-radius: 4px; font-size: 0.9rem;">
+                            <input type="checkbox" name="skill" value="React" {% if 'React' in skills %}checked{% endif %}>
+                            <span>React</span>
+                        </label>
+                        <label class="skill-checkbox-label" style="padding: 0.4rem 0.6rem; margin: 0; background: transparent; border: 1px solid rgba(102, 126, 234, 0.15); border-radius: 4px; font-size: 0.9rem;">
+                            <input type="checkbox" name="skill" value="Angular" {% if 'Angular' in skills %}checked{% endif %}>
+                            <span>Angular</span>
+                        </label>
+                        <label class="skill-checkbox-label" style="padding: 0.4rem 0.6rem; margin: 0; background: transparent; border: 1px solid rgba(102, 126, 234, 0.15); border-radius: 4px; font-size: 0.9rem;">
+                            <input type="checkbox" name="skill" value="Vue.js" {% if 'Vue.js' in skills %}checked{% endif %}>
+                            <span>Vue.js</span>
+                        </label>
+                        <label class="skill-checkbox-label" style="padding: 0.4rem 0.6rem; margin: 0; background: transparent; border: 1px solid rgba(102, 126, 234, 0.15); border-radius: 4px; font-size: 0.9rem;">
+                            <input type="checkbox" name="skill" value="Node.js" {% if 'Node.js' in skills %}checked{% endif %}>
+                            <span>Node.js</span>
+                        </label>
+                        <label class="skill-checkbox-label" style="padding: 0.4rem 0.6rem; margin: 0; background: transparent; border: 1px solid rgba(102, 126, 234, 0.15); border-radius: 4px; font-size: 0.9rem;">
+                            <input type="checkbox" name="skill" value="Django" {% if 'Django' in skills %}checked{% endif %}>
+                            <span>Django</span>
+                        </label>
+                        <label class="skill-checkbox-label" style="padding: 0.4rem 0.6rem; margin: 0; background: transparent; border: 1px solid rgba(102, 126, 234, 0.15); border-radius: 4px; font-size: 0.9rem;">
+                            <input type="checkbox" name="skill" value="Flask" {% if 'Flask' in skills %}checked{% endif %}>
+                            <span>Flask</span>
+                        </label>
+                        <label class="skill-checkbox-label" style="padding: 0.4rem 0.6rem; margin: 0; background: transparent; border: 1px solid rgba(102, 126, 234, 0.15); border-radius: 4px; font-size: 0.9rem;">
+                            <input type="checkbox" name="skill" value="SQL" {% if 'SQL' in skills %}checked{% endif %}>
+                            <span>SQL</span>
+                        </label>
+                        <label class="skill-checkbox-label" style="padding: 0.4rem 0.6rem; margin: 0; background: transparent; border: 1px solid rgba(102, 126, 234, 0.15); border-radius: 4px; font-size: 0.9rem;">
+                            <input type="checkbox" name="skill" value="MongoDB" {% if 'MongoDB' in skills %}checked{% endif %}>
+                            <span>MongoDB</span>
+                        </label>
+                        <label class="skill-checkbox-label" style="padding: 0.4rem 0.6rem; margin: 0; background: transparent; border: 1px solid rgba(102, 126, 234, 0.15); border-radius: 4px; font-size: 0.9rem;">
+                            <input type="checkbox" name="skill" value="PostgreSQL" {% if 'PostgreSQL' in skills %}checked{% endif %}>
+                            <span>PostgreSQL</span>
+                        </label>
+                        <label class="skill-checkbox-label" style="padding: 0.4rem 0.6rem; margin: 0; background: transparent; border: 1px solid rgba(102, 126, 234, 0.15); border-radius: 4px; font-size: 0.9rem;">
+                            <input type="checkbox" name="skill" value="Docker" {% if 'Docker' in skills %}checked{% endif %}>
+                            <span>Docker</span>
+                        </label>
+                        <label class="skill-checkbox-label" style="padding: 0.4rem 0.6rem; margin: 0; background: transparent; border: 1px solid rgba(102, 126, 234, 0.15); border-radius: 4px; font-size: 0.9rem;">
+                            <input type="checkbox" name="skill" value="Kubernetes" {% if 'Kubernetes' in skills %}checked{% endif %}>
+                            <span>Kubernetes</span>
+                        </label>
+                        <label class="skill-checkbox-label" style="padding: 0.4rem 0.6rem; margin: 0; background: transparent; border: 1px solid rgba(102, 126, 234, 0.15); border-radius: 4px; font-size: 0.9rem;">
+                            <input type="checkbox" name="skill" value="AWS" {% if 'AWS' in skills %}checked{% endif %}>
+                            <span>AWS</span>
+                        </label>
+                        <label class="skill-checkbox-label" style="padding: 0.4rem 0.6rem; margin: 0; background: transparent; border: 1px solid rgba(102, 126, 234, 0.15); border-radius: 4px; font-size: 0.9rem;">
+                            <input type="checkbox" name="skill" value="Azure" {% if 'Azure' in skills %}checked{% endif %}>
+                            <span>Azure</span>
+                        </label>
+                        <label class="skill-checkbox-label" style="padding: 0.4rem 0.6rem; margin: 0; background: transparent; border: 1px solid rgba(102, 126, 234, 0.15); border-radius: 4px; font-size: 0.9rem;">
+                            <input type="checkbox" name="skill" value="Git" {% if 'Git' in skills %}checked{% endif %}>
+                            <span>Git</span>
+                        </label>
+                        <label class="skill-checkbox-label" style="padding: 0.4rem 0.6rem; margin: 0; background: transparent; border: 1px solid rgba(102, 126, 234, 0.15); border-radius: 4px; font-size: 0.9rem;">
+                            <input type="checkbox" name="skill" value="Machine Learning" {% if 'Machine Learning' in skills %}checked{% endif %}>
+                            <span>Machine Learning</span>
+                        </label>
+                        <label class="skill-checkbox-label" style="padding: 0.4rem 0.6rem; margin: 0; background: transparent; border: 1px solid rgba(102, 126, 234, 0.15); border-radius: 4px; font-size: 0.9rem;">
+                            <input type="checkbox" name="skill" value="Data Science" {% if 'Data Science' in skills %}checked{% endif %}>
+                            <span>Data Science</span>
+                        </label>
+                        <label class="skill-checkbox-label" style="padding: 0.4rem 0.6rem; margin: 0; background: transparent; border: 1px solid rgba(102, 126, 234, 0.15); border-radius: 4px; font-size: 0.9rem;">
+                            <input type="checkbox" name="skill" value="UI/UX Design" {% if 'UI/UX Design' in skills %}checked{% endif %}>
+                            <span>UI/UX Design</span>
+                        </label>
+                        <label class="skill-checkbox-label" style="padding: 0.4rem 0.6rem; margin: 0; background: transparent; border: 1px solid rgba(102, 126, 234, 0.15); border-radius: 4px; font-size: 0.9rem;">
+                            <input type="checkbox" name="skill" value="Figma" {% if 'Figma' in skills %}checked{% endif %}>
+                            <span>Figma</span>
+                        </label>
+                        <label class="skill-checkbox-label" style="padding: 0.4rem 0.6rem; margin: 0; background: transparent; border: 1px solid rgba(102, 126, 234, 0.15); border-radius: 4px; font-size: 0.9rem;">
+                            <input type="checkbox" name="skill" value="HTML/CSS" {% if 'HTML/CSS' in skills %}checked{% endif %}>
+                            <span>HTML/CSS</span>
+                        </label>
+                        <label class="skill-checkbox-label" style="padding: 0.4rem 0.6rem; margin: 0; background: transparent; border: 1px solid rgba(102, 126, 234, 0.15); border-radius: 4px; font-size: 0.9rem;">
+                            <input type="checkbox" name="skill" value="REST APIs" {% if 'REST APIs' in skills %}checked{% endif %}>
+                            <span>REST APIs</span>
+                        </label>
+                    </div>
+                    <input type="hidden" id="skills" name="skills" value="">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Select Your Interests:</label>
+                <div class="interests-selector" style="max-width: 400px; border: 2px solid rgba(102, 126, 234, 0.3); border-radius: 8px; background: rgba(102, 126, 234, 0.05); padding: 0.5rem; max-height: 200px; overflow-y: auto;">
+                    <p style="font-size: 0.85rem; opacity: 0.8; margin: 0 0 0.5rem 0;">Click to select multiple interests</p>
+                    <div class="skill-checkbox-grid" style="display: flex; flex-direction: column; gap: 0.3rem;">
+                        <label class="skill-checkbox-label" style="padding: 0.4rem 0.6rem; margin: 0; background: transparent; border: 1px solid rgba(102, 126, 234, 0.15); border-radius: 4px; font-size: 0.9rem;">
+                            <input type="checkbox" name="interest" value="Web Development" {% if 'Web Development' in interests %}checked{% endif %}>
+                            <span>Web Development</span>
+                        </label>
+                        <label class="skill-checkbox-label" style="padding: 0.4rem 0.6rem; margin: 0; background: transparent; border: 1px solid rgba(102, 126, 234, 0.15); border-radius: 4px; font-size: 0.9rem;">
+                            <input type="checkbox" name="interest" value="Mobile Development" {% if 'Mobile Development' in interests %}checked{% endif %}>
+                            <span>Mobile Development</span>
+                        </label>
+                        <label class="skill-checkbox-label" style="padding: 0.4rem 0.6rem; margin: 0; background: transparent; border: 1px solid rgba(102, 126, 234, 0.15); border-radius: 4px; font-size: 0.9rem;">
+                            <input type="checkbox" name="interest" value="Data Science" {% if 'Data Science' in interests %}checked{% endif %}>
+                            <span>Data Science</span>
+                        </label>
+                        <label class="skill-checkbox-label" style="padding: 0.4rem 0.6rem; margin: 0; background: transparent; border: 1px solid rgba(102, 126, 234, 0.15); border-radius: 4px; font-size: 0.9rem;">
+                            <input type="checkbox" name="interest" value="Machine Learning" {% if 'Machine Learning' in interests %}checked{% endif %}>
+                            <span>Machine Learning</span>
+                        </label>
+                        <label class="skill-checkbox-label" style="padding: 0.4rem 0.6rem; margin: 0; background: transparent; border: 1px solid rgba(102, 126, 234, 0.15); border-radius: 4px; font-size: 0.9rem;">
+                            <input type="checkbox" name="interest" value="Artificial Intelligence" {% if 'Artificial Intelligence' in interests %}checked{% endif %}>
+                            <span>Artificial Intelligence</span>
+                        </label>
+                        <label class="skill-checkbox-label" style="padding: 0.4rem 0.6rem; margin: 0; background: transparent; border: 1px solid rgba(102, 126, 234, 0.15); border-radius: 4px; font-size: 0.9rem;">
+                            <input type="checkbox" name="interest" value="Cloud Computing" {% if 'Cloud Computing' in interests %}checked{% endif %}>
+                            <span>Cloud Computing</span>
+                        </label>
+                        <label class="skill-checkbox-label" style="padding: 0.4rem 0.6rem; margin: 0; background: transparent; border: 1px solid rgba(102, 126, 234, 0.15); border-radius: 4px; font-size: 0.9rem;">
+                            <input type="checkbox" name="interest" value="DevOps" {% if 'DevOps' in interests %}checked{% endif %}>
+                            <span>DevOps</span>
+                        </label>
+                        <label class="skill-checkbox-label" style="padding: 0.4rem 0.6rem; margin: 0; background: transparent; border: 1px solid rgba(102, 126, 234, 0.15); border-radius: 4px; font-size: 0.9rem;">
+                            <input type="checkbox" name="interest" value="Cybersecurity" {% if 'Cybersecurity' in interests %}checked{% endif %}>
+                            <span>Cybersecurity</span>
+                        </label>
+                        <label class="skill-checkbox-label" style="padding: 0.4rem 0.6rem; margin: 0; background: transparent; border: 1px solid rgba(102, 126, 234, 0.15); border-radius: 4px; font-size: 0.9rem;">
+                            <input type="checkbox" name="interest" value="UI/UX Design" {% if 'UI/UX Design' in interests %}checked{% endif %}>
+                            <span>UI/UX Design</span>
+                        </label>
+                        <label class="skill-checkbox-label" style="padding: 0.4rem 0.6rem; margin: 0; background: transparent; border: 1px solid rgba(102, 126, 234, 0.15); border-radius: 4px; font-size: 0.9rem;">
+                            <input type="checkbox" name="interest" value="Product Management" {% if 'Product Management' in interests %}checked{% endif %}>
+                            <span>Product Management</span>
+                        </label>
+                        <label class="skill-checkbox-label" style="padding: 0.4rem 0.6rem; margin: 0; background: transparent; border: 1px solid rgba(102, 126, 234, 0.15); border-radius: 4px; font-size: 0.9rem;">
+                            <input type="checkbox" name="interest" value="Game Development" {% if 'Game Development' in interests %}checked{% endif %}>
+                            <span>Game Development</span>
+                        </label>
+                        <label class="skill-checkbox-label" style="padding: 0.4rem 0.6rem; margin: 0; background: transparent; border: 1px solid rgba(102, 126, 234, 0.15); border-radius: 4px; font-size: 0.9rem;">
+                            <input type="checkbox" name="interest" value="Blockchain" {% if 'Blockchain' in interests %}checked{% endif %}>
+                            <span>Blockchain</span>
+                        </label>
+                    </div>
+                    <input type="hidden" id="interests" name="interests" value="">
+                </div>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Save Profile</button>
+    </form>
+</div>
+
+<script>
+    // Convert selected checkboxes to JSON when saving
+    document.querySelector('.profile-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Collect selected skills
+        const selectedSkills = [];
+        document.querySelectorAll('input[name="skill"]:checked').forEach(checkbox => {
+            selectedSkills.push(checkbox.value);
+        });
+        document.getElementById('skills').value = JSON.stringify(selectedSkills);
+        
+        // Collect selected interests
+        const selectedInterests = [];
+        document.querySelectorAll('input[name="interest"]:checked').forEach(checkbox => {
+            selectedInterests.push(checkbox.value);
+        });
+        document.getElementById('interests').value = JSON.stringify(selectedInterests);
+        
+        // Submit the form
+        this.submit();
+    });
+</script>
+{% endblock %}

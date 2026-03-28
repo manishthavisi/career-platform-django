@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Career Path Platform{% endblock %}
+
+{% block content %}
+<div class="home-hero">
+    <h1>Welcome to CareerPath</h1>
+    <p>Discover your ideal career path based on your skills, interests, and experience</p>
+    
+    {% if not user.is_authenticated %}
+        <div class="hero-buttons">
+            <a href="/auth/login/" class="btn btn-primary">Login</a>
+            <a href="/auth/register/" class="btn btn-secondary">Register</a>
+        </div>
+    {% else %}
+        <div class="hero-buttons">
+            <a href="/dashboard/" class="btn btn-primary">Go to Dashboard</a>
+            <a href="/recommendations/" class="btn btn-secondary">Get Recommendations</a>
+        </div>
+    {% endif %}
+</div>
+
+<div class="features">
+    <div class="feature-card">
+        <h3>📋 Quizzes</h3>
+        <p>Take interactive quizzes to assess your skills, interests, and learning style</p>
+    </div>
+    <div class="feature-card">
+        <h3>🎯 Career Paths</h3>
+        <p>Explore detailed career paths with roadmaps, requirements, and resources</p>
+    </div>
+    <div class="feature-card">
+        <h3>⭐ Recommendations</h3>
+        <p>Get personalized career recommendations based on your profile</p>
+    </div>
+    <div class="feature-card">
+        <h3>📈 Track Progress</h3>
+        <p>Monitor your progress through different career path phases</p>
+    </div>
+</div>
+{% endblock %}

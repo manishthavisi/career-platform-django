@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+
+{% block title %}Progress - {{ career.title }}{% endblock %}
+
+{% block content %}
+<div class="career-detail-container">
+    <h1>{{ career.title }} Progress</h1>
+    <p class="quiz-description">Track your journey through the roadmap phases.</p>
+
+    <div class="career-section">
+        <h2>Overall Progress</h2>
+        <div class="progress-bar">
+            <div class="progress-fill" style="width: {{ progress.progress_percentage }}%;"></div>
+        </div>
+        <p class="progress-text">{{ progress.progress_percentage }}% complete</p>
+    </div>
+
+    <div class="roadmap">
+        <h2>📍 Your Learning Roadmap</h2>
+        <p class="roadmap-intro">Track your progress through each phase of your {{ career.title }} journey</p>
+
+        <div class="phase {% if progress.current_phase >= 1 %}phase-completed{% endif %} {% if progress.current_phase == 1 %}phase-active{% endif %}" style="border-left: 4px solid #10b981;">
+            <div class="phase-header">
+                <h3>
+                    {% if progress.current_phase > 1 %}✅{% elif progress.current_phase == 1 %}▶️{% else %}⭕{% endif %}
+                    {{ career.phase_one_title }} Level
+                </h3>
+                <span class="phase-status">
+                    {% if progress.current_phase > 1 %}
+                        <span class="status-badge completed">Completed</span>
+                    {% elif progress.current_phase == 1 %}
+                        <span class="status-badge active">In Progress</span>
+                    {% else %}
+                        <span class="status-badge pending">Not Started</span>
+                    {% endif %}
+                </span>
+            </div>
+            <p class="phase-duration"><strong>Duration:</strong> {{ career.phase_one_duration }}</p>
+            <p class="phase-description">{{ career.phase_one_description }}</p>
+            <div class="phase-checklist">
+                <h4>📝 Checklist:</h4>
+                <ul>
+                    <li>✓ Complete foundational tutorials and courses</li>
+                    <li>✓ Build 2-3 beginner projects</li>
+                    <li>✓ Practice coding daily (at least 30 minutes)</li>
+                    <li>✓ Join relevant online communities</li>
+                </ul>
+            </div>
+            <div class="phase-resources">
+                <h4>🔗 Learning Resources:</h4>
+                <ul class="phase-links">
+                    <li><a href="https://www.youtube.com/live/xPh5ihBWang?si=nOcC_7jPTPvn-rQr" target="_blank">📖 W3Schools - Basics</a></li>
+                    <li><a href="https://www.freecodecamp.org/learn" target="_blank">💻 freeCodeCamp</a></li>
+                    <li><a href="https://developer.mozilla.org/en-US/docs/Learn" target="_blank">📚 MDN Docs</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="phase {% if progress.current_phase >= 2 %}phase-completed{% endif %} {% if progress.current_phase == 2 %}phase-active{% endif %}" style="border-left: 4px solid #f59e0b;">
+            <div class="phase-header">
+                <h3>
+                    {% if progress.current_phase > 2 %}✅{% elif progress.current_phase == 2 %}▶️{% else %}⭕{% endif %}
+                    {{ career.phase_two_title }} Level
+                </h3>
+                <span class="phase-status">
+                    {% if progress.current_phase > 2 %}
+                        <span class="status-badge completed">Completed</span>
+                    {% elif progress.current_phase == 2 %}
+                        <span class="status-badge active">In Progress</span>
+                    {% else %}
+                        <span class="status-badge pending">Not Started</span>
+                    {% endif %}
+                </span>
+            </div>
+            <p class="phase-duration"><strong>Duration:</strong> {{ career.phase_two_duration }}</p>
+            <p class="phase-description">{{ career.phase_two_description }}</p>
+            <div class="phase-checklist">
+                <h4>📝 Checklist:</h4>
+                <ul>
+                    <li>✓ Build 3-5 portfolio-worthy projects</li>
+                    <li>✓ Contribute to open-source projects</li>
+                    <li>✓ Learn industry best practices</li>
+                    <li>✓ Start networking with professionals</li>
+                </ul>
+            </div>
+            <div class="phase-resources">
+                <h4>🔗 Learning Resources:</h4>
+                <ul class="phase-links">
+                    <li><a href="https://github.com/explore" target="_blank">🌟 GitHub Projects</a></li>
+                    <li><a href="https://www.udemy.com/" target="_blank">🎓 Udemy Courses</a></li>
+                    <li><a href="https://stackoverflow.com/" target="_blank">💬 Stack Overflow</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="phase {% if progress.current_phase >= 3 %}phase-completed{% endif %} {% if progress.current_phase == 3 %}phase-active{% endif %}" style="border-left: 4px solid #8b5cf6;">
+            <div class="phase-header">
+                <h3>
+                    {% if progress.current_phase > 3 %}✅{% elif progress.current_phase == 3 %}▶️{% else %}⭕{% endif %}
+                    {{ career.phase_three_title }} Level
+                </h3>
+                <span class="phase-status">
+                    {% if progress.current_phase > 3 %}
+                        <span class="status-badge completed">Completed</span>
+                    {% elif progress.current_phase == 3 %}
+                        <span class="status-badge active">In Progress</span>
+                    {% else %}
+                        <span class="status-badge pending">Not Started</span>
+                    {% endif %}
+                </span>
+            </div>
+            <p class="phase-duration"><strong>Duration:</strong> {{ career.phase_three_duration }}</p>
+            <p class="phase-description">{{ career.phase_three_description }}</p>
+            <div class="phase-checklist">
+            <div class="phase-resources">
+                <h4>🔗 Learning Resources:</h4>
+                <ul class="phase-links">
+                    <li><a href="https://www.linkedin.com/learning/" target="_blank">💼 LinkedIn Learning</a></li>
+                    <li><a href="https://www.educative.io/" target="_blank">🎯 System Design</a></li>
+                    <li><a href="https://medium.com/" target="_blank">✍️ Tech Articles</a></li>
+                </ul>
+            </div>
+                <h4>📝 Checklist:</h4>
+                <ul>
+                    <li>✓ Master advanced concepts and patterns</li>
+                    <li>✓ Lead or contribute to major projects</li>
+                    <li>✓ Mentor junior developers</li>
+                    <li>✓ Stay updated with industry trends</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="progress-tips">
+            <h4>💡 Progress Tips</h4>
+            <ul>
+                <li><strong>Consistency is key:</strong> Daily practice is better than occasional long sessions</li>
+                <li><strong>Build projects:</strong> Apply what you learn in real-world projects</li>
+                <li><strong>Get feedback:</strong> Share your work and ask for reviews</li>
+                <li><strong>Stay curious:</strong> Explore related technologies and keep learning</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="career-section">
+        <h2>Update Progress</h2>
+        <p>Current phase: {{ progress.current_phase }}</p>
+        <div class="action-buttons">
+            <form method="post" style="display: inline;">
+                {% csrf_token %}
+                <input type="hidden" name="current_phase" value="{{ progress.current_phase }}">
+                <input type="hidden" name="completed" value="true">
+                <button type="submit" class="btn btn-primary">Mark Current Phase Complete</button>
+            </form>
+            <a href="/careers/{{ career.id }}/" class="btn btn-secondary">Back to Career</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

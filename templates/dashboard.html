@@ -1,0 +1,197 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Career Path Platform{% endblock %}
+
+{% block content %}
+<div class="cp-dashboard">
+    <div class="cp-container">
+        <main class="cp-hero">
+            <div class="cp-hero-left">
+                <h1 class="cp-welcome">Welcome, {{ user.first_name|default:user.username }}!</h1>
+                <div class="cp-illustration">
+                    <img src="https://illustrations.popsy.co/purple/web-design.svg" alt="Dashboard preview" class="cp-laptop">
+                    <img src="https://cdni.iconscout.com/illustration/premium/thumb/team-collaboration-2373065-1992573.png" alt="Team illustration" class="cp-people">
+                </div>
+            </div>
+
+            <div class="cp-hero-card">
+                <h2>Find Your Best Career Path!</h2>
+                <p>Take quizzes, explore careers, and get personalized recommendations to achieve your goals.</p>
+                <a href="/quizzes/" class="cp-btn-main">Get Started</a>
+                <img src="https://illustrations.popsy.co/purple/success.svg" alt="Career guide" class="cp-woman">
+            </div>
+        </main>
+
+        <section class="cp-stats">
+            <div class="cp-stat">
+                <h3>Quizzes Completed</h3>
+                <p>{{ completed_quizzes }} / {{ total_quizzes }}</p>
+                <div class="cp-progress">
+                    <div class="cp-progress-fill cp-progress-purple" style="width: {% if total_quizzes > 0 %}{% widthratio completed_quizzes total_quizzes 100 %}{% else %}0{% endif %}%;"></div>
+                </div>
+            </div>
+            <div class="cp-stat">
+                <h3>Games Completed</h3>
+                <p>{{ completed_games }} / {{ total_games }}</p>
+                <div class="cp-progress">
+                    <div class="cp-progress-fill cp-progress-blue" style="width: {% if total_games > 0 %}{% widthratio completed_games total_games 100 %}{% else %}0{% endif %}%;"></div>
+                </div>
+            </div>
+            <div class="cp-stat">
+                <h3>Career Paths Started</h3>
+                <p>{{ career_progresses.count }}</p>
+                <span class="cp-stat-muted">Keep going and track your growth</span>
+            </div>
+        </section>
+
+        <section class="cp-actions">
+            <h2 class="cp-actions-title">Quick Actions</h2>
+            <div class="cp-actions-grid">
+                <div class="cp-action-card">
+                    <div class="cp-icon">📋</div>
+                    <h3>Take a Quiz</h3>
+                    <p>Assess your skills and interests</p>
+                    <a href="/quizzes/" class="cp-card-btn cp-btn-purple">Take a Quiz</a>
+                </div>
+                <div class="cp-action-card">
+                    <div class="cp-icon">🔍</div>
+                    <h3>Explore Careers</h3>
+                    <p>Browse available career paths</p>
+                    <a href="/careers/" class="cp-card-btn cp-btn-purple">Explore Careers</a>
+                </div>
+                <div class="cp-action-card">
+                    <div class="cp-icon">💡</div>
+                    <h3>Get Recommendations</h3>
+                    <p>Discover careers matching your profile</p>
+                    <a href="/recommendations/" class="cp-card-btn cp-btn-purple">Get Recommendations</a>
+                </div>
+                <div class="cp-action-card">
+                    <div class="cp-icon">✅</div>
+                    <h3>Update Profile</h3>
+                    <p>Complete your skills and interests</p>
+                    <a href="/auth/profile/" class="cp-card-btn cp-btn-green">Update Profile</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="cp-salary-insights">
+            <h2 class="cp-section-title">💰 Salary Insights & Market Trends</h2>
+            <div class="cp-salary-grid">
+                <div class="cp-salary-card">
+                    <div class="cp-salary-header">
+                        <h3>Full Stack Developer</h3>
+                        <span class="cp-trend-badge cp-trend-up">↑ +8%</span>
+                    </div>
+                    <div class="cp-salary-info">
+                        <div class="cp-salary-range">
+                            <p class="cp-label">Average Salary</p>
+                            <p class="cp-amount">₹78,85,000 - ₹1,20,35,000</p>
+                        </div>
+                        <div class="cp-market-info">
+                            <p class="cp-label">Job Demand</p>
+                            <div class="cp-demand-bar">
+                                <div class="cp-demand-fill" style="width: 92%;"></div>
+                            </div>
+                            <p class="cp-demand-text">Very High (92%)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cp-salary-card">
+                    <div class="cp-salary-header">
+                        <h3>Data Scientist</h3>
+                        <span class="cp-trend-badge cp-trend-up">↑ +12%</span>
+                    </div>
+                    <div class="cp-salary-info">
+                        <div class="cp-salary-range">
+                            <p class="cp-label">Average Salary</p>
+                            <p class="cp-amount">₹87,15,000 - ₹1,32,80,000</p>
+                        </div>
+                        <div class="cp-market-info">
+                            <p class="cp-label">Job Demand</p>
+                            <div class="cp-demand-bar">
+                                <div class="cp-demand-fill" style="width: 95%;"></div>
+                            </div>
+                            <p class="cp-demand-text">Critical Need (95%)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cp-salary-card">
+                    <div class="cp-salary-header">
+                        <h3>Product Manager</h3>
+                        <span class="cp-trend-badge cp-trend-up">↑ +10%</span>
+                    </div>
+                    <div class="cp-salary-info">
+                        <div class="cp-salary-range">
+                            <p class="cp-label">Average Salary</p>
+                            <p class="cp-amount">₹91,30,000 - ₹1,41,10,000</p>
+                        </div>
+                        <div class="cp-market-info">
+                            <p class="cp-label">Job Demand</p>
+                            <div class="cp-demand-bar">
+                                <div class="cp-demand-fill" style="width: 88%;"></div>
+                            </div>
+                            <p class="cp-demand-text">High (88%)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cp-salary-card">
+                    <div class="cp-salary-header">
+                        <h3>DevOps Engineer</h3>
+                        <span class="cp-trend-badge cp-trend-up">↑ +15%</span>
+                    </div>
+                    <div class="cp-salary-info">
+                        <div class="cp-salary-range">
+                            <p class="cp-label">Average Salary</p>
+                            <p class="cp-amount">₹83,00,000 - ₹1,28,65,000</p>
+                        </div>
+                        <div class="cp-market-info">
+                            <p class="cp-label">Job Demand</p>
+                            <div class="cp-demand-bar">
+                                <div class="cp-demand-fill" style="width: 93%;"></div>
+                            </div>
+                            <p class="cp-demand-text">Very High (93%)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cp-market-trends">
+                <h3>📊 Market Trends & Insights</h3>
+                <div class="cp-trend-list">
+                    <div class="cp-trend-item">
+                        <span class="cp-trend-number">1</span>
+                        <div>
+                            <p class="cp-trend-title">AI & Machine Learning Skills in High Demand</p>
+                            <p class="cp-trend-desc">Professionals with AI/ML expertise see 40% higher salary growth year-over-year</p>
+                        </div>
+                    </div>
+                    <div class="cp-trend-item">
+                        <span class="cp-trend-number">2</span>
+                        <div>
+                            <p class="cp-trend-title">Cloud Computing Dominance</p>
+                            <p class="cp-trend-desc">AWS, Azure, and GCP certifications can boost earning potential by 25-35%</p>
+                        </div>
+                    </div>
+                    <div class="cp-trend-item">
+                        <span class="cp-trend-number">3</span>
+                        <div>
+                            <p class="cp-trend-title">Remote Work Premium</p>
+                            <p class="cp-trend-desc">Remote positions now offer 15-20% higher salaries compared to on-site roles</p>
+                        </div>
+                    </div>
+                    <div class="cp-trend-item">
+                        <span class="cp-trend-number">4</span>
+                        <div>
+                            <p class="cp-trend-title">Full Stack Versatility</p>
+                            <p class="cp-trend-desc">Engineers skilled in both frontend and backend frameworks command 30% premium</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>
+{% endblock %}
